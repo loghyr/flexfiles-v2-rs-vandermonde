@@ -1,0 +1,98 @@
+{
+  "source": "draft-haynes-nfsv4-flexfiles-v2.md",
+  "source_commit": "c3bf1ac8c101",
+  "source_sha256": "c537369c8c9b3f78aaa03dd55b7e40583ec9dfe8cefeb5a1b0482d2b968b62f3",
+  "document": "draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde",
+  "editorial_rewrites": [],
+  "sections": [
+    {
+      "heading": "Reed-Solomon Vandermonde Encoding (FFV2_ENCODING_RS_VANDERMONDE)",
+      "owner": "rs-vandermonde",
+      "level": 2,
+      "sha256": "cfda1650b6b048fc3c35791f6513ab3ed19b999385b118220bb4e321fe7a7d0f"
+    },
+    {
+      "heading": "Overview",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "bf07f00cadc2d9590b7575985018f0b455c9affbce382395853f58180d303615"
+    },
+    {
+      "heading": "Galois Field Arithmetic",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "3689e6bcc5046a6ded6cb2b99fbb1a13094da5c3b9915cd3708dd5f956062d94"
+    },
+    {
+      "heading": "Encoding Matrix",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "a57f75d82089409f1bc9a94d200c6078cbef52c418e40aafe59f95e610239caa"
+    },
+    {
+      "heading": "At m = 1: single parity row",
+      "owner": "rs-vandermonde",
+      "level": 4,
+      "sha256": "f408dfb8ada0398f7dc03e9589497a467c3aca22d11ded69380dfcb7f3be51c5"
+    },
+    {
+      "heading": "At m = 2: P + Q parity rows",
+      "owner": "rs-vandermonde",
+      "level": 4,
+      "sha256": "6177bdb88ff432952ed7ec0da1f43f0bf2278b3b9d4637708291c49383412cd7"
+    },
+    {
+      "heading": "At m >= 3: normalized Vandermonde bottom rows",
+      "owner": "rs-vandermonde",
+      "level": 4,
+      "sha256": "08167636a084ea109b9aa5b5e6ea2336cca6cc19f0f8117daf0168b59c65c021"
+    },
+    {
+      "heading": "Encoding",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "ce167ef5a5bdf5406cb15b61d447dcc8dc4fdda33f750db9204b6e2d8e2ca25e"
+    },
+    {
+      "heading": "Decoding",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "53199abe2bdc8a4d86edcd3e04294bdba49bf79a0edc4f2f4694d1b98c1360be"
+    },
+    {
+      "heading": "RS Interoperability Requirements",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "53272759161750756289ada81f66363321e1156b297c0ccbeb964a49c2bdee65"
+    },
+    {
+      "heading": "RS Interoperability Test Vectors",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "ee58e0b58619ec9ad2abcfb02ae26effd8f5aca82ebca67d6c85998c3b558a9d"
+    },
+    {
+      "heading": "k=2, m=1",
+      "owner": "rs-vandermonde",
+      "level": 4,
+      "sha256": "0ee278293574d482ded933c158c5eee4cca9f8314e6011f7a3fd2c27b87abc31"
+    },
+    {
+      "heading": "k=3, m=2",
+      "owner": "rs-vandermonde",
+      "level": 4,
+      "sha256": "e8b65188c3e567d03851ac7774a457a114d07ab3cb3176be202ffe7d94a2b972"
+    },
+    {
+      "heading": "RS Shard Sizes",
+      "owner": "rs-vandermonde",
+      "level": 3,
+      "sha256": "96bb5c345ce121591a29c1192825dee11deb3ad4bc8dafd9b98b8ada759562a2"
+    },
+    {
+      "heading": "Requirements Language",
+      "owner": "all",
+      "treatment": "BCP 14 boilerplate"
+    }
+  ]
+}
