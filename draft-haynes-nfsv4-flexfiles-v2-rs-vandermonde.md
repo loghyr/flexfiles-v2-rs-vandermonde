@@ -1,6 +1,5 @@
 ---
-title: Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout
-  Type
+title: Reed-Solomon Vandermonde Encoding
 abbrev: RS Vandermonde Encoding
 docname: draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde-latest
 category: std
@@ -29,30 +28,8 @@ author:
   email: loghyr@gmail.com
   org: Hammerspace
 normative:
-  I-D.haynes-nfsv4-flexfiles-v2:
-    title: Parallel NFS (pNFS) Flexible File Layout Version 2
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
-    display: BASE
-  I-D.haynes-nfsv4-flexfiles-v2-chunks:
-    title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
-      Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
-    title: Encoding Framework and Registry for the Flexible File Version 2 Layout
-      Type
+    title: Encoding Framework and Registry
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -85,9 +62,7 @@ submissiontype: IETF
 
 --- abstract
 
-This document specifies the Reed-Solomon Vandermonde encoding for the Flexible File Version 2 Layout Type.
-It is part of a family of specifications extending Parallel NFS
-(pNFS), which separates metadata management from data access.
+This document specifies the Reed-Solomon Vandermonde encoding on byte blocks.
 
 --- note_Note_to_Readers
 
@@ -98,14 +73,15 @@ consensus. Source and discussion information appear above.
 
 # Introduction
 
-Parallel NFS (pNFS) separates file metadata management from data
-access on storage devices. This document specifies the Reed-Solomon Vandermonde encoding for the Flexible File Version 2 Layout Type.
+An encoding maps input bytes to an ordered collection of output shards.
+Consuming protocols define parameter
+carriage, framing, placement, access control, and repair operations.
 
-The layout and chunk protocol are specified in
-{{I-D.haynes-nfsv4-flexfiles-v2}} and
-{{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
+In this document, k and m denote data and redundancy shard counts;
+replication uses N for the copy count. The design motivation is
+recorded in {{I-D.haynes-nfsv4-flexfiles-v2-requirements}}.
 
-The encoding framework and registry are specified in
+The encoding framework and registry are defined in
 {{I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}.
 
 # Requirements Language
@@ -380,9 +356,7 @@ SHOULD cross-check against a reference implementation.
 
 ## RS Shard Sizes
 
-All RS shards (data and parity) are exactly shard_len bytes.  This
-simplifies the CHUNK operation protocol: chunk_size is exactly the
-shard size for all mirrors.
+All RS shards (data and parity) are exactly shard_len bytes.
 
 | Configuration | File Size | Shard Size | Total Storage | Overhead |
 |---
@@ -394,13 +368,16 @@ shard size for all mirrors.
 
 # Security Considerations
 
-An encoding provides redundancy against data loss. It does not
-authenticate a writer or establish the integrity of reconstructed
-data. The chunk checksum, authorization, and repair validation
-requirements in {{I-D.haynes-nfsv4-flexfiles-v2-chunks}} and
-{{I-D.haynes-nfsv4-flexfiles-v2}} apply to each encoding defined here.
-An implementation validates the layout's geometry and bounds
-before allocating buffers or processing encoded data.
+Redundancy does not authenticate an encoder or establish the integrity
+of reconstructed content. These transformations supply no access
+control, transport protection, or version-selection mechanism.
+Consuming protocols provide those mechanisms where required.
+
+Implementations MUST validate parameter bounds, shard indices, lengths,
+and arithmetic before allocating buffers or processing encoded input.
+Resource limits MUST account for the encoded output and reconstruction
+working space. Invalid input MUST NOT cause unchecked allocation or
+out-of-bounds access.
 
 # IANA Considerations
 
